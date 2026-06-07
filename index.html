@@ -3,332 +3,298 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>陈世维 — 我的主页</title>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Barlow:ital,wght@0,700;0,900;1,700&display=swap" rel="stylesheet"/>
+<title>陈世维 — 个人主页</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700;900&family=Noto+Sans+SC:wght@400;500;600;700&family=Barlow:ital,wght@0,700;0,900;1,700&display=swap" rel="stylesheet"/>
 <style>
-:root{
-  --bg:#F0EEE8;
-  --white:#FFFFFF;
-  --black:#111111;
-  --pink:#FF6BB5;
-  --blue:#4A90E2;
-  --green:#3ECF6A;
-  --yellow:#FFD84D;
-  --orange:#FF7A3D;
-  --purple:#B09FFF;
-  --border:3px solid var(--black);
+:root {
+  --canvas: #FAF9F5;
+  --ink: #181715;
+  --primary: #CC785C;
+  --surface: #FFFFFF;
+  --surface-muted: #F6F5F4;
+  --stroke: #E5E3DF;
+  --radius: 12px;
+  --radius-pill: 999px;
+  --mint-bg: #EDF3EC; --mint-text: #2B593F;
+  --yellow-bg: #FBF3DB; --yellow-text: #5C430D;
+  --peach-bg: #FDEFE8; --peach-text: #7C2D12;
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{
-  background:var(--bg);
-  color:var(--black);
-  font-family:'Noto Sans SC',sans-serif;
+  background:var(--canvas);
+  color:var(--ink);
+  font-family:"Noto Sans SC",sans-serif;
+  font-weight:400;
   overflow-x:hidden;
-  cursor:none;
-  /* grid background */
-  background-image:
-    linear-gradient(rgba(0,0,0,.055) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(0,0,0,.055) 1px, transparent 1px);
-  background-size:40px 40px;
 }
-
-/* ── CURSOR ── */
-#cur{width:12px;height:12px;background:var(--pink);border-radius:50%;position:fixed;pointer-events:none;z-index:9999;border:2px solid var(--black)}
-#cur2{width:32px;height:32px;border:2px solid var(--black);border-radius:50%;position:fixed;pointer-events:none;z-index:9998;opacity:.5}
-
-/* ── NAV ── */
+#cur{width:10px;height:10px;background:var(--primary);border-radius:50%;position:fixed;pointer-events:none;z-index:9999;opacity:.7}
+#cur2{width:28px;height:28px;border:1px solid var(--primary);border-radius:50%;position:fixed;pointer-events:none;z-index:9998;opacity:.3}
 nav{
-  position:fixed;top:1.2rem;left:50%;transform:translateX(-50%);
+  position:fixed;top:1rem;left:50%;transform:translateX(-50%);
   z-index:200;
   display:flex;align-items:center;gap:0;
-  background:var(--white);
-  border:var(--border);
-  border-radius:999px;
-  padding:.5rem .8rem;
-  box-shadow:4px 4px 0 var(--black);
+  background:rgba(255,255,255,.85);
+  backdrop-filter:blur(8px);
+  border:1px solid var(--stroke);
+  border-radius:var(--radius-pill);
+  padding:.4rem .7rem;
   white-space:nowrap;
 }
-.nav-links{display:flex;gap:.2rem;list-style:none}
+.nav-links{display:flex;gap:.15rem;list-style:none}
 .nav-links a{
-  padding:.45rem 1.1rem;
-  font-size:.82rem;font-weight:700;
-  color:var(--black);text-decoration:none;
-  border-radius:999px;
-  transition:background .15s;
+  padding:.4rem 1rem;
+  font-size:.8rem;font-weight:500;
+  color:var(--ink);text-decoration:none;
+  border-radius:var(--radius-pill);
+  transition:all .2s;
 }
-.nav-links a:hover,.nav-links a.active{background:var(--black);color:var(--white)}
+.nav-links a:hover,.nav-links a.active{background:var(--surface-muted);color:var(--primary)}
 .nav-mail{
   margin-left:.5rem;
-  width:36px;height:36px;
-  background:var(--black);color:var(--white);
+  width:34px;height:34px;
+  background:var(--surface-muted);color:var(--ink);
   border-radius:50%;
   display:flex;align-items:center;justify-content:center;
-  font-size:1rem;text-decoration:none;
-  transition:background .15s;
+  font-size:.95rem;text-decoration:none;
+  transition:all .2s;
 }
-.nav-mail:hover{background:var(--pink)}
-
-/* ── HERO ── */
+.nav-mail:hover{background:var(--primary);color:#fff}
+.section{padding:4.5rem 4rem;position:relative;max-width:1200px;margin:0 auto}
+.sec-label{
+  display:inline-flex;align-items:center;gap:.4rem;
+  font-size:.72rem;font-weight:600;letter-spacing:.08em;
+  color:var(--primary);margin-bottom:1rem;
+}
+.sec-title{
+  font-family:"Noto Serif SC",serif;
+  font-size:clamp(1.8rem,4vw,2.8rem);font-weight:700;line-height:1.2;
+  margin-bottom:2.5rem;
+}
+.sec-title .hl{
+  display:inline-block;
+  border-bottom:3px solid var(--primary);
+  padding-bottom:.1rem;
+}
 .hero{
   min-height:100vh;
-  display:grid;grid-template-columns:1fr 420px;
+  display:grid;grid-template-columns:1fr 380px;
   align-items:center;
   padding:7rem 4rem 4rem;
   gap:3rem;
   position:relative;
+  max-width:1200px;margin:0 auto;
 }
 .hero-text{z-index:2}
-.hero-intro{font-size:1.4rem;font-weight:700;margin-bottom:.6rem;opacity:0;animation:up .5s .1s forwards}
+.hero-intro{font-size:1.2rem;font-weight:500;margin-bottom:.5rem;opacity:0;animation:up .5s .1s forwards;color:#888}
 .hero-name{
-  display:inline-block;
-  background:var(--pink);
-  color:var(--white);
-  font-size:clamp(2.2rem,5vw,3.2rem);
-  font-weight:900;
-  padding:.15rem .7rem;
-  border:var(--border);
-  border-radius:6px;
-  box-shadow:4px 4px 0 var(--black);
-  margin-bottom:.5rem;
+  font-family:"Noto Serif SC",serif;
+  font-size:clamp(2.5rem,5vw,3.5rem);
+  font-weight:900;line-height:1.1;
+  margin-bottom:.3rem;
   opacity:0;animation:up .5s .2s forwards;
 }
-.hero-role{font-size:clamp(1.8rem,4vw,2.8rem);font-weight:900;line-height:1.1;margin-bottom:.5rem;opacity:0;animation:up .5s .3s forwards}
-.hero-role em{
-  font-style:normal;
-  background:var(--blue);color:var(--white);
-  padding:.1rem .5rem;border:var(--border);border-radius:4px;
-  box-shadow:3px 3px 0 var(--black);
+.hero-name-underline{
+  width:3rem;height:3px;background:var(--primary);
+  margin-bottom:.8rem;
+  opacity:0;animation:up .5s .25s forwards;
 }
-.hero-sub{font-size:.95rem;color:#555;line-height:1.8;margin:1.2rem 0 1.8rem;opacity:0;animation:up .5s .4s forwards;max-width:480px}
-.hero-sub strong{color:var(--black)}
-.hero-tags{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.8rem;opacity:0;animation:up .5s .5s forwards}
+.hero-role{
+  font-family:"Noto Serif SC",serif;
+  font-size:clamp(1.3rem,3vw,2rem);
+  font-weight:400;line-height:1.4;
+  margin-bottom:.8rem;
+  opacity:0;animation:up .5s .3s forwards;
+  color:#555;
+}
+.hero-role em{font-style:normal;color:var(--primary);font-weight:600}
+.hero-sub{
+  font-size:.9rem;color:#777;line-height:1.8;
+  margin:.5rem 0 1.5rem;
+  opacity:0;animation:up .5s .4s forwards;
+  max-width:440px;
+}
+.hero-sub strong{color:var(--ink)}
+.hero-tags{display:flex;flex-wrap:wrap;gap:.4rem;margin:1rem 0 1.8rem;opacity:0;animation:up .5s .5s forwards}
 .htag{
-  padding:.35rem .9rem;
-  border:2px solid var(--black);border-radius:999px;
-  font-size:.78rem;font-weight:700;
-  background:var(--white);
-  box-shadow:2px 2px 0 var(--black);
+  padding:.3rem .8rem;
+  font-size:.72rem;font-weight:500;
+  border-radius:var(--radius-pill);
 }
+.htag:nth-child(1){background:var(--mint-bg);color:var(--mint-text)}
+.htag:nth-child(2){background:var(--yellow-bg);color:var(--yellow-text)}
+.htag:nth-child(3){background:var(--peach-bg);color:var(--peach-text)}
+.htag:nth-child(4){background:var(--mint-bg);color:var(--mint-text)}
+.htag:nth-child(5){background:var(--yellow-bg);color:var(--yellow-text)}
 .hero-btn{
   display:inline-flex;align-items:center;gap:.5rem;
-  padding:.75rem 1.8rem;
-  background:var(--black);color:var(--white);
-  font-size:.9rem;font-weight:700;
-  border:var(--border);border-radius:999px;
-  box-shadow:4px 4px 0 var(--pink);
+  padding:.7rem 1.8rem;
+  background:var(--primary);color:#fff;
+  font-size:.85rem;font-weight:600;
+  border:none;border-radius:var(--radius-pill);
   text-decoration:none;cursor:pointer;
-  transition:transform .15s,box-shadow .15s;
+  transition:all .3s ease;
   opacity:0;animation:up .5s .6s forwards;
 }
-.hero-btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--pink)}
-
-/* ── AVATAR CARD ── */
+.hero-btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(204,120,92,.2)}
 .avatar-card{
-  background:var(--white);
-  border:var(--border);border-radius:20px;
-  box-shadow:6px 6px 0 var(--black);
-  padding:2rem;
+  background:var(--surface);
+  border:1px solid var(--stroke);
+  border-radius:var(--radius);
+  padding:1.8rem;
   display:flex;flex-direction:column;align-items:center;gap:1rem;
   opacity:0;animation:up .6s .3s forwards;
   position:relative;
 }
 .avatar-badge{
-  position:absolute;top:-14px;right:20px;
-  background:var(--green);
-  border:var(--border);border-radius:999px;
-  padding:.25rem .8rem;
-  font-size:.72rem;font-weight:900;
-  box-shadow:2px 2px 0 var(--black);
+  position:absolute;top:-10px;right:16px;
+  background:var(--primary);
+  color:#fff;
+  border-radius:var(--radius-pill);
+  padding:.2rem .7rem;
+  font-size:.65rem;font-weight:600;
 }
-/* SVG Avatar */
 .avatar-wrap{
-  width:200px;height:200px;
-  background:#FFF0D6;
-  border:var(--border);border-radius:16px;
+  width:180px;height:180px;
+  background:#FFF8F0;
+  border:1px solid var(--stroke);
+  border-radius:10px;
   overflow:hidden;
   display:flex;align-items:flex-end;justify-content:center;
 }
-.avatar-info{width:100%;display:flex;flex-direction:column;gap:.6rem}
+.avatar-info{width:100%;display:flex;flex-direction:column;gap:.5rem}
 .info-row{
-  display:flex;align-items:center;gap:.6rem;
-  background:var(--bg);border:2px solid var(--black);border-radius:8px;
-  padding:.5rem .8rem;
+  display:flex;align-items:center;gap:.5rem;
+  background:var(--surface-muted);
+  border-radius:8px;
+  padding:.45rem .7rem;
 }
-.info-label{font-size:.62rem;font-weight:700;color:#888;letter-spacing:.08em;text-transform:uppercase;min-width:52px}
-.info-val{font-size:.85rem;font-weight:700}
-.info-val.pink{color:var(--pink)}
-.info-val.blue{color:var(--blue)}
-.info-chips{display:flex;gap:.4rem;flex-wrap:wrap}
-.ichip{
-  padding:.2rem .6rem;
-  border:2px solid var(--black);border-radius:999px;
-  font-size:.68rem;font-weight:700;
-  box-shadow:1px 1px 0 var(--black);
-}
-
-/* ── SECTION BASE ── */
-.section{padding:4rem 4rem;position:relative}
-.sec-label{
-  display:inline-flex;align-items:center;gap:.5rem;
-  background:var(--black);color:var(--white);
-  font-size:.78rem;font-weight:900;letter-spacing:.1em;
-  padding:.35rem 1rem;border-radius:999px;
-  margin-bottom:1.5rem;
-}
-.sec-title{
-  font-size:clamp(2rem,5vw,3.5rem);font-weight:900;line-height:1;
-  margin-bottom:2.5rem;
-}
-.sec-title .hl{
-  display:inline-block;
-  padding:.05rem .4rem;
-  border:var(--border);border-radius:6px;
-  box-shadow:3px 3px 0 var(--black);
-}
-.hl-pink{background:var(--pink);color:var(--white)}
-.hl-blue{background:var(--blue);color:var(--white)}
-.hl-green{background:var(--green);color:var(--white)}
-.hl-yellow{background:var(--yellow);color:var(--black)}
-
-/* ── ABOUT SECTION ── */
-.about-section{background:var(--white);border-top:var(--border);border-bottom:var(--border)}
-.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
-.about-card{
-  background:var(--bg);border:var(--border);border-radius:16px;
-  padding:1.8rem;box-shadow:4px 4px 0 var(--black);
-}
-.about-card-title{font-size:1rem;font-weight:900;margin-bottom:.8rem;display:flex;align-items:center;gap:.5rem}
-.about-card p{font-size:.88rem;line-height:1.85;color:#444}
-.about-card p+p{margin-top:.8rem}
-.trait-grid{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-top:1rem}
-.trait{
-  background:var(--white);border:2px solid var(--black);border-radius:10px;
-  padding:1rem;box-shadow:3px 3px 0 var(--black);
+.info-label{font-size:.6rem;font-weight:600;color:#aaa;letter-spacing:.06em;text-transform:uppercase;min-width:48px}
+.info-val{font-size:.82rem;font-weight:600}
+.info-val.coral{color:var(--primary)}
+.info-chips{display:flex;gap:.3rem;flex-wrap:wrap}
+.ichip{padding:.2rem .55rem;border-radius:var(--radius-pill);font-size:.65rem;font-weight:500}
+.stats-section{padding:2rem 4rem 3rem;max-width:1200px;margin:0 auto}
+.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.stat-card{
+  background:var(--surface);
+  border:1px solid var(--stroke);
+  border-radius:var(--radius);
+  padding:1.8rem 1.5rem;
   text-align:center;
+  transition:all .3s ease;
 }
-.trait-icon{font-size:1.5rem;margin-bottom:.4rem}
-.trait-name{font-size:.82rem;font-weight:900}
-.trait-desc{font-size:.72rem;color:#666;margin-top:.2rem}
-
-/* ── EXPERIENCE (timeline) ── */
-.exp-section{background:var(--bg)}
-.timeline-wrap{position:relative;padding-left:2rem}
-.timeline-line{
-  position:absolute;left:.4rem;top:0;bottom:0;
-  width:3px;background:var(--black);
-  border-radius:2px;
+.stat-card:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.04)}
+.stat-value{
+  font-family:"Noto Serif SC",serif;
+  font-size:clamp(1.8rem,3vw,2.5rem);
+  font-weight:900;
+  color:var(--primary);
+  margin-bottom:.3rem;
 }
-.t-item{
-  position:relative;margin-bottom:1.5rem;
-  opacity:0;transform:translateX(-16px);
-  transition:opacity .5s,transform .5s;
+.stat-label{font-size:.78rem;font-weight:600;color:var(--ink);margin-bottom:.15rem}
+.stat-desc{font-size:.7rem;color:#999}
+.about-section{background:var(--surface);border-top:1px solid var(--stroke);border-bottom:1px solid var(--stroke)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:start}
+.about-card{
+  background:var(--canvas);
+  border:1px solid var(--stroke);
+  border-radius:var(--radius);
+  padding:1.6rem;
 }
+.about-card-title{font-size:.95rem;font-weight:600;margin-bottom:.7rem;display:flex;align-items:center;gap:.4rem}
+.about-card p{font-size:.85rem;line-height:1.8;color:#666}
+.about-card p+p{margin-top:.6rem}
+.trait-grid{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin-top:.8rem}
+.trait{
+  border:1px solid var(--stroke);
+  border-radius:10px;
+  padding:.9rem;
+  text-align:center;
+  transition:all .3s ease;
+}
+.trait:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.04)}
+.trait-icon{font-size:1.3rem;margin-bottom:.3rem}
+.trait-name{font-size:.8rem;font-weight:600}
+.trait-desc{font-size:.68rem;color:#888;margin-top:.15rem}
+.exp-section{background:var(--canvas)}
+.timeline-wrap{position:relative;padding-left:1.8rem}
+.timeline-line{position:absolute;left:.3rem;top:0;bottom:0;width:2px;background:var(--stroke);border-radius:2px}
+.t-item{position:relative;margin-bottom:1.2rem;opacity:0;transform:translateX(-12px);transition:opacity .5s,transform .5s}
 .t-item.show{opacity:1;transform:none}
 .t-dot{
-  position:absolute;left:-1.75rem;top:.4rem;
-  width:16px;height:16px;border-radius:50%;
-  border:3px solid var(--black);background:var(--white);
+  position:absolute;left:-1.55rem;top:.35rem;
+  width:12px;height:12px;border-radius:50%;
+  border:2px solid var(--stroke);background:var(--surface);
 }
-.t-dot.pink{background:var(--pink)}
-.t-dot.blue{background:var(--blue)}
-.t-dot.green{background:var(--green)}
 .t-card{
-  background:var(--white);border:var(--border);border-radius:12px;
-  padding:1.2rem 1.4rem;box-shadow:3px 3px 0 var(--black);
-  cursor:pointer;transition:transform .15s,box-shadow .15s;
+  background:var(--surface);border:1px solid var(--stroke);
+  border-radius:10px;padding:1rem 1.2rem;
+  cursor:pointer;transition:all .3s ease;
 }
-.t-card:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--black)}
-.t-meta{display:flex;align-items:center;gap:.5rem;margin-bottom:.5rem;flex-wrap:wrap}
-.t-date{font-size:.7rem;font-weight:700;color:#888;letter-spacing:.08em}
-.t-badge{
-  padding:.15rem .6rem;border:2px solid var(--black);border-radius:999px;
-  font-size:.65rem;font-weight:900;
-  box-shadow:1px 1px 0 var(--black);
-}
-.t-title{font-size:.95rem;font-weight:900;margin-bottom:.2rem}
-.t-org{font-size:.78rem;color:#666;margin-bottom:.4rem}
-.t-hint{font-size:.7rem;color:var(--pink);font-weight:700}
+.t-card:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.04)}
+.t-meta{display:flex;align-items:center;gap:.4rem;margin-bottom:.4rem;flex-wrap:wrap}
+.t-date{font-size:.65rem;font-weight:500;color:#aaa;letter-spacing:.06em}
+.t-badge{padding:.15rem .5rem;border-radius:var(--radius-pill);font-size:.6rem;font-weight:600}
+.t-title{font-size:.9rem;font-weight:600;margin-bottom:.15rem}
+.t-org{font-size:.75rem;color:#999;margin-bottom:.3rem}
+.t-hint{font-size:.65rem;color:var(--primary);font-weight:500}
 .t-cols{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
-
-/* ── SKILLS ── */
-.skills-section{background:var(--white);border-top:var(--border);border-bottom:var(--border)}
-.skills-bento{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
-.sk-card{
-  background:var(--bg);border:var(--border);border-radius:14px;
-  padding:1.5rem;box-shadow:3px 3px 0 var(--black);
-  transition:transform .15s,box-shadow .15s;
-}
-.sk-card:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--black)}
-.sk-icon{font-size:1.6rem;margin-bottom:.7rem}
-.sk-title{font-size:.9rem;font-weight:900;margin-bottom:.4rem}
-.sk-desc{font-size:.78rem;color:#555;line-height:1.65}
-
-/* ── CONTACT ── */
-.contact-section{background:var(--black);color:var(--white);border-top:var(--border)}
+.skills-section{background:var(--surface);border-top:1px solid var(--stroke);border-bottom:1px solid var(--stroke)}
+.skills-bento{display:grid;grid-template-columns:repeat(3,1fr);gap:.9rem}
+.sk-card{border:1px solid var(--stroke);border-radius:10px;padding:1.3rem;transition:all .3s ease}
+.sk-card:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.04)}
+.sk-icon{font-size:1.4rem;margin-bottom:.5rem}
+.sk-title{font-size:.85rem;font-weight:600;margin-bottom:.3rem}
+.sk-desc{font-size:.75rem;color:#777;line-height:1.6}
+.contact-section{background:linear-gradient(135deg, #FAF9F5 0%, #FDEFE8 100%);border-top:1px solid var(--stroke)}
 .contact-inner{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:2rem}
-.contact-left .big{font-size:clamp(2rem,5vw,3.5rem);font-weight:900;line-height:1.1;margin-bottom:.8rem}
-.contact-left .big span{color:var(--pink)}
-.contact-left p{font-size:.92rem;color:rgba(255,255,255,.6);line-height:1.8}
-.contact-chips{display:flex;flex-direction:column;gap:.6rem}
+.contact-left .big{font-family:"Noto Serif SC",serif;font-size:clamp(1.8rem,4vw,2.8rem);font-weight:700;line-height:1.2;margin-bottom:.6rem}
+.contact-left .big span{color:var(--primary)}
+.contact-left p{font-size:.85rem;color:#888;line-height:1.7}
+.contact-chips{display:flex;flex-direction:column;gap:.5rem}
 .cchip{
-  display:flex;align-items:center;gap:.7rem;
-  padding:.75rem 1.4rem;
-  border:2px solid rgba(255,255,255,.2);border-radius:999px;
-  color:var(--white);text-decoration:none;font-size:.82rem;font-weight:700;
-  transition:all .2s;
+  display:flex;align-items:center;gap:.6rem;
+  padding:.65rem 1.3rem;
+  border:1px solid var(--stroke);border-radius:var(--radius-pill);
+  color:var(--ink);text-decoration:none;font-size:.8rem;font-weight:500;
+  transition:all .2s;background:var(--surface);
 }
-.cchip:hover{border-color:var(--pink);background:rgba(255,107,181,.1)}
-
-footer{background:var(--black);text-align:center;padding:1.5rem;font-size:.68rem;color:rgba(255,255,255,.25);border-top:1px solid rgba(255,255,255,.08);letter-spacing:.1em}
-
-/* ── MODAL ── */
-.overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);backdrop-filter:blur(4px);z-index:500;display:flex;align-items:center;justify-content:center;padding:2rem;opacity:0;pointer-events:none;transition:opacity .2s}
+.cchip:hover{border-color:var(--primary);color:var(--primary)}
+footer{text-align:center;padding:1.2rem;font-size:.65rem;color:#bbb;border-top:1px solid var(--stroke);letter-spacing:.06em}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.3);backdrop-filter:blur(6px);z-index:500;display:flex;align-items:center;justify-content:center;padding:2rem;opacity:0;pointer-events:none;transition:opacity .2s}
 .overlay.open{opacity:1;pointer-events:all}
-.modal{
-  background:var(--white);border:var(--border);border-radius:16px;
-  width:100%;max-width:560px;max-height:85vh;overflow-y:auto;
-  box-shadow:8px 8px 0 var(--black);
-  transform:translateY(20px) scale(.97);transition:transform .3s cubic-bezier(.16,1,.3,1);
-}
+.modal{background:var(--surface);border:1px solid var(--stroke);border-radius:var(--radius);width:100%;max-width:520px;max-height:85vh;overflow-y:auto;transform:translateY(16px) scale(.98);transition:transform .3s cubic-bezier(.16,1,.3,1)}
 .overlay.open .modal{transform:none}
-.modal-head{padding:1.5rem 1.8rem;border-bottom:var(--border);display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;position:sticky;top:0;background:var(--white)}
-.modal-tag-sm{font-size:.65rem;font-weight:900;letter-spacing:.12em;color:#888;margin-bottom:.3rem}
-.modal-title-lg{font-size:1.3rem;font-weight:900}
-.modal-org-sm{font-size:.82rem;color:#666;margin-top:.2rem}
-.modal-x{
-  background:var(--black);color:var(--white);border:none;
-  width:30px;height:30px;border-radius:50%;cursor:pointer;
-  font-size:.9rem;display:flex;align-items:center;justify-content:center;flex-shrink:0;
-  transition:background .15s;
-}
-.modal-x:hover{background:var(--pink)}
-.modal-body-inner{padding:1.8rem}
-.modal-date-sm{font-size:.7rem;font-weight:900;letter-spacing:.1em;color:var(--pink);margin-bottom:1.2rem}
-.modal-list{list-style:none;display:flex;flex-direction:column;gap:.8rem}
-.modal-list li{font-size:.88rem;line-height:1.75;color:#333;padding-left:1.3rem;position:relative}
-.modal-list li::before{content:'→';position:absolute;left:0;color:var(--pink);font-weight:700}
-.modal-pills{display:flex;flex-wrap:wrap;gap:.4rem}
-.mpill{padding:.3rem .8rem;background:var(--bg);border:2px solid var(--black);border-radius:999px;font-size:.75rem;font-weight:700}
-
-/* ── ANIMS ── */
-@keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.modal-head{padding:1.3rem 1.6rem;border-bottom:1px solid var(--stroke);display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;position:sticky;top:0;background:var(--surface)}
+.modal-tag-sm{font-size:.6rem;font-weight:600;letter-spacing:.1em;color:var(--primary);margin-bottom:.25rem}
+.modal-title-lg{font-size:1.1rem;font-weight:600}
+.modal-org-sm{font-size:.78rem;color:#999;margin-top:.15rem}
+.modal-x{background:var(--surface-muted);color:var(--ink);border:1px solid var(--stroke);width:28px;height:28px;border-radius:50%;cursor:pointer;font-size:.85rem;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .2s}
+.modal-x:hover{background:var(--primary);color:#fff;border-color:var(--primary)}
+.modal-body-inner{padding:1.6rem}
+.modal-date-sm{font-size:.65rem;font-weight:600;letter-spacing:.08em;color:var(--primary);margin-bottom:1rem}
+.modal-list{list-style:none;display:flex;flex-direction:column;gap:.6rem}
+.modal-list li{font-size:.82rem;line-height:1.7;color:#555;padding-left:1.1rem;position:relative}
+.modal-list li::before{content:"\2192";position:absolute;left:0;color:var(--primary);font-weight:600}
+.modal-pills{display:flex;flex-wrap:wrap;gap:.35rem}
+.mpill{padding:.25rem .7rem;border:1px solid var(--stroke);border-radius:var(--radius-pill);font-size:.72rem;font-weight:500}
+@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 .avatar-card{animation:up .6s .3s forwards, float 4s 1s ease-in-out infinite!important}
-.reveal{opacity:0;transform:translateY(16px);transition:opacity .55s,transform .55s}
+.reveal{opacity:0;transform:translateY(12px);transition:opacity .5s,transform .5s}
 .reveal.show{opacity:1;transform:none}
-
-/* ── SCROLLBAR ── */
-::-webkit-scrollbar{width:6px}
-::-webkit-scrollbar-track{background:var(--bg)}
-::-webkit-scrollbar-thumb{background:var(--black);border-radius:3px}
-
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:var(--canvas)}
+::-webkit-scrollbar-thumb{background:var(--stroke);border-radius:3px}
 @media(max-width:860px){
-  nav{top:.8rem;padding:.4rem .6rem}
-  .nav-links a{padding:.4rem .7rem;font-size:.75rem}
-  .hero{grid-template-columns:1fr;padding:6rem 1.5rem 3rem}
-  .avatar-card{max-width:320px;margin:0 auto}
-  .section{padding:3rem 1.5rem}
+  nav{top:.6rem;padding:.35rem .5rem}
+  .nav-links a{padding:.35rem .65rem;font-size:.72rem}
+  .hero{grid-template-columns:1fr;padding:5rem 1.5rem 2.5rem;min-height:auto}
+  .avatar-card{max-width:300px;margin:0 auto}
+  .section{padding:2.5rem 1.2rem}
+  .stats-section{padding:1.5rem 1.2rem 2rem}
+  .stats-grid{grid-template-columns:1fr;max-width:300px;margin:0 auto}
   .about-grid,.skills-bento{grid-template-columns:1fr}
   .t-cols{grid-template-columns:1fr}
   .contact-inner{flex-direction:column;align-items:flex-start}
@@ -336,52 +302,43 @@ footer{background:var(--black);text-align:center;padding:1.5rem;font-size:.68rem
 </style>
 </head>
 <body>
-
 <div id="cur"></div>
 <div id="cur2"></div>
-
-<!-- NAV -->
 <nav>
   <ul class="nav-links">
     <li><a href="#home" class="active">首页</a></li>
-    <li><a href="#about">关于我</a></li>
+    <li><a href="#about">关于</a></li>
     <li><a href="#experience">经历</a></li>
     <li><a href="#skills">技能</a></li>
   </ul>
-  <a href="mailto:1542116347@qq.com" class="nav-mail">✉</a>
+  <a href="mailto:1542116347@qq.com" class="nav-mail">&#9993;</a>
 </nav>
-
-<!-- HERO -->
 <section class="hero" id="home">
   <div class="hero-text">
-    <p class="hero-intro">嗨，我是 👋</p>
+    <p class="hero-intro">嗯，我是</p>
     <div class="hero-name">陈世维</div>
+    <div class="hero-name-underline"></div>
     <div class="hero-role">
-      深大电商生，<br>
-      实习练习时长 <em>快一年</em>
+      深大电商生 &#183; 实习练习时长 <em>快一年</em>
     </div>
     <p class="hero-sub">
-      <strong>逻辑清晰 · 动静分明 · 乐观随性</strong><br>
-      白天研究跨境电商独立站，晚上 Vibe Coding 自己的网站。<br>
-      目标：深圳外企营销运营岗 ✦
+      <strong>有框架感，能冲也能稳。</strong><br>
+      白天研究跨境独立站和海外宠物市场，晚上用 AI 搭自己的网站。<br>
+      目标很清楚：深圳外企，营销运营岗。
     </p>
     <div class="hero-tags">
-      <span class="htag">🛒 跨境电商</span>
-      <span class="htag">📊 数据分析</span>
-      <span class="htag">🏀 篮球爱好者</span>
-      <span class="htag">💻 Vibe Coder</span>
-      <span class="htag">🐾 宠物选品研究</span>
+      <span class="htag">跨境电商</span>
+      <span class="htag">数据分析</span>
+      <span class="htag">篮球爱好者</span>
+      <span class="htag">Vibe Coder</span>
+      <span class="htag">宠物选品研究</span>
     </div>
-    <a href="#about" class="hero-btn">👀 More about me</a>
+    <a href="#about" class="hero-btn">More about me</a>
   </div>
-
-  <!-- AVATAR CARD -->
   <div class="avatar-card">
-    <div class="avatar-badge">✦ OPEN TO WORK</div>
-
-    <!-- SVG Cartoon Avatar -->
+    <div class="avatar-badge">OPEN TO WORK</div>
     <div class="avatar-wrap">
-      <svg width="200" height="200" viewBox="0 0 200 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+<svg width="200" height="200" viewBox="0 0 200 220" fill="none" xmlns="http://www.w3.org/2000/svg">
         <!-- Body / Hoodie -->
         <rect x="30" y="148" width="140" height="72" rx="20" fill="#4A90E2" stroke="#111" stroke-width="3"/>
         <!-- Hoodie pocket -->
@@ -420,265 +377,276 @@ footer{background:var(--black);text-align:center;padding:1.5rem;font-size:.68rem
         <path d="M90 193 Q100 188 110 193" stroke="#111" stroke-width="1.5" fill="none"/>
         <path d="M90 193 Q100 198 110 193" stroke="#111" stroke-width="1.5" fill="none"/>
         <line x1="100" y1="183" x2="100" y2="203" stroke="#111" stroke-width="1.5"/>
-      </svg>
-    </div>
-
+      </svg>    </div>
     <div class="avatar-info">
       <div class="info-row">
         <span class="info-label">NAME</span>
-        <span class="info-val">陈世维 Chen Shiwei</span>
+        <span class="info-val">陈世维 &#183; Chen Shiwei</span>
       </div>
       <div class="info-row">
         <span class="info-label">SCHOOL</span>
-        <span class="info-val blue">深圳大学 · 电子商务</span>
+        <span class="info-val" style="color:var(--primary)">深圳大学 &#183; 电子商务</span>
       </div>
       <div class="info-row">
         <span class="info-label">VIBE</span>
         <div class="info-chips">
-          <span class="ichip" style="background:var(--pink);color:#fff">逻辑清晰</span>
-          <span class="ichip" style="background:var(--blue);color:#fff">动静分明</span>
-          <span class="ichip" style="background:var(--green);color:#fff">乐观随性</span>
+          <span class="ichip" style="background:var(--mint-bg);color:var(--mint-text)">有框架</span>
+          <span class="ichip" style="background:var(--peach-bg);color:var(--peach-text)">动静分明</span>
+          <span class="ichip" style="background:var(--yellow-bg);color:var(--yellow-text)">乐天派</span>
         </div>
       </div>
       <div class="info-row">
         <span class="info-label">STATUS</span>
-        <span class="info-val pink">🔥 找实习中</span>
+        <span class="info-val" style="color:var(--primary)">找实习中</span>
       </div>
     </div>
   </div>
 </section>
-
-<!-- ABOUT -->
 <section class="section about-section" id="about">
-  <div class="sec-label">👤 关于我</div>
-  <div class="sec-title">欢迎来到<br><span class="hl hl-pink">世维的世界</span>！</div>
+  <div class="sec-label">ABOUT</div>
+  <div class="sec-title">欢迎来到<br><span class="hl">世维的世界</span></div>
   <div class="about-grid">
     <div>
       <div class="about-card reveal">
-        <div class="about-card-title">🙋 自我介绍</div>
-        <p>我是深圳大学管理学院电子商务专业大三学生，2027年毕业。</p>
-        <p>白天研究跨境独立站和海外宠物市场，晚上用 AI 做自己的网站——这个页面就是证明 😄</p>
-        <p>同时在校担任三个职务：跑团活动部长、学工办助理、班长。三线并行，效率是我的本能。</p>
+        <div class="about-card-title">自我介绍</div>
+        <p>深圳大学管理学院电子商务专业，大三，2027年毕业。</p>
+        <p>白天泡在研究跨境独立站和海外宠物市场里，晚上用 AI 搭自己的网站——你现在看到的这个就是。</p>
+        <p>学校这边还挂着三个身份：跑团活动部长、学工办助理、班长。三线并行，效率算是我练出来的本能。</p>
       </div>
       <br/>
-      <div class="about-card reveal" style="background:var(--yellow);border-color:var(--black)">
-        <div class="about-card-title">🎯 目标</div>
-        <p>寻求<strong>深圳外企</strong>营销运营类实习。每周可到岗 5-6 天，可实习 3 个月以上。</p>
+      <div class="about-card reveal" style="background:var(--yellow-bg)">
+        <div class="about-card-title">目标</div>
+        <p>找一份深圳外企营销运营类的实习。每周能到岗 5-6 天，可以连续实习 3 个月以上。</p>
       </div>
     </div>
     <div>
       <div class="trait-grid">
-        <div class="trait reveal" style="background:var(--pink);border-color:var(--black)">
-          <div class="trait-icon">🧠</div>
-          <div class="trait-name" style="color:#fff">逻辑清晰</div>
-          <div class="trait-desc" style="color:rgba(255,255,255,.8)">做事有框架，表达有条理</div>
+        <div class="trait reveal" style="background:var(--mint-bg)">
+          <div class="trait-icon">&#x1F4AD;</div>
+          <div class="trait-name" style="color:var(--mint-text)">有框架感</div>
+          <div class="trait-desc">做事有条理，说事有重点</div>
         </div>
-        <div class="trait reveal" style="background:var(--blue);border-color:var(--black)">
-          <div class="trait-icon">⚡</div>
-          <div class="trait-name" style="color:#fff">动静分明</div>
-          <div class="trait-desc" style="color:rgba(255,255,255,.8)">能冲能稳，张弛有度</div>
+        <div class="trait reveal" style="background:var(--peach-bg)">
+          <div class="trait-icon">&#x26A1;</div>
+          <div class="trait-name" style="color:var(--peach-text)">动静分明</div>
+          <div class="trait-desc">能冲也能稳，张弛有度</div>
         </div>
-        <div class="trait reveal" style="background:var(--green);border-color:var(--black)">
-          <div class="trait-icon">😄</div>
-          <div class="trait-name">乐观随性</div>
-          <div class="trait-desc">积极心态，不内耗</div>
+        <div class="trait reveal" style="background:var(--yellow-bg)">
+          <div class="trait-icon">&#x1F331;</div>
+          <div class="trait-name" style="color:var(--yellow-text)">乐天派</div>
+          <div class="trait-desc">积极心态，不太内耗</div>
         </div>
-        <div class="trait reveal" style="background:var(--yellow);border-color:var(--black)">
-          <div class="trait-icon">🏀</div>
-          <div class="trait-name">篮球爱好者</div>
-          <div class="trait-desc">球场练就的团队协作感</div>
+        <div class="trait reveal" style="background:var(--mint-bg)">
+          <div class="trait-icon">&#x1F3C0;</div>
+          <div class="trait-name" style="color:var(--mint-text)">爱打球</div>
+          <div class="trait-desc">球场练出来的团队感</div>
         </div>
-        <div class="trait reveal" style="background:var(--purple);border-color:var(--black)">
-          <div class="trait-icon">💻</div>
-          <div class="trait-name" style="color:#fff">Vibe Coder</div>
-          <div class="trait-desc" style="color:rgba(255,255,255,.8)">用 AI 构建自己的想法</div>
+        <div class="trait reveal" style="background:var(--peach-bg)">
+          <div class="trait-icon">&#x1F58C;</div>
+          <div class="trait-name" style="color:var(--peach-text)">Vibe Coder</div>
+          <div class="trait-desc">用 AI 搭自己的东西</div>
         </div>
-        <div class="trait reveal" style="background:var(--orange);border-color:var(--black)">
-          <div class="trait-icon">🌍</div>
-          <div class="trait-name" style="color:#fff">跨境研究</div>
-          <div class="trait-desc" style="color:rgba(255,255,255,.8)">海外独立站深度观察者</div>
+        <div class="trait reveal" style="background:var(--yellow-bg)">
+          <div class="trait-icon">&#x1F4CB;</div>
+          <div class="trait-name" style="color:var(--yellow-text)">跨境研究</div>
+          <div class="trait-desc">海外独立站深度观察</div>
         </div>
       </div>
     </div>
   </div>
 </section>
-
-<!-- EXPERIENCE -->
 <section class="section exp-section" id="experience">
-  <div class="sec-label">📋 经历</div>
-  <div class="sec-title"><span class="hl hl-blue">主线</span> & <span class="hl hl-pink">支线</span> 任务</div>
+  <div class="sec-label">EXPERIENCE</div>
+  <div class="sec-title"><span class="hl">主线</span> 与 <span class="hl">支线</span> 任务</div>
   <div class="t-cols">
-    <!-- Main -->
     <div>
-      <div style="font-size:.85rem;font-weight:900;margin-bottom:1rem;display:flex;align-items:center;gap:.5rem">
-        <span style="background:var(--blue);color:#fff;padding:.2rem .7rem;border:2px solid var(--black);border-radius:999px;font-size:.72rem">主线</span>
-        教育 & 校园
+      <div style="font-size:.8rem;font-weight:600;margin-bottom:.8rem;display:flex;align-items:center;gap:.5rem">
+        <span style="background:var(--primary);color:#fff;padding:.15rem .6rem;border-radius:var(--radius-pill);font-size:.68rem">主线</span>
+        教育 &#183; 校园
       </div>
       <div class="timeline-wrap">
         <div class="timeline-line"></div>
         <div class="t-item">
-          <div class="t-dot blue"></div>
+          <div class="t-dot mint"></div>
           <div class="t-card" onclick="openModal('edu')">
             <div class="t-meta">
-              <span class="t-date">2023.09 — 2027.07</span>
-              <span class="t-badge" style="background:var(--blue);color:#fff">学业</span>
+              <span class="t-date">2023.09 - 2027.07</span>
+              <span class="t-badge mint">学业</span>
             </div>
-            <div class="t-title">深圳大学 · 电子商务专业</div>
-            <div class="t-org">管理学院 · 本科</div>
-            <div class="t-hint">点击查看主修课程 ↗</div>
+            <div class="t-title">深圳大学 &#183; 电子商务专业</div>
+            <div class="t-org">管理学院 &#183; 本科</div>
+            <div class="t-hint">点击查看主修课程 &#8594;</div>
           </div>
         </div>
         <div class="t-item">
-          <div class="t-dot pink"></div>
+          <div class="t-dot peach"></div>
+          <div class="t-card" onclick="openModal('haimati')">
+            <div class="t-meta">
+              <span class="t-date">2024 - 至今</span>
+              <span class="t-badge peach">实习</span>
+            </div>
+            <div class="t-title">海马体照相馆 · 营销运营实习</div>
+            <div class="t-org">轻量级商业变现实践</div>
+            <div style="display:flex;gap:.6rem;margin-top:.6rem;padding-top:.6rem;border-top:1px solid var(--stroke)">
+              <div style="text-align:center;flex:1">
+                <div style="font-family:Noto Serif SC;font-size:1rem;font-weight:900;color:var(--primary)">30%</div>
+                <div style="font-size:.6rem;color:#999">现场转化率</div>
+              </div>
+              <div style="text-align:center;flex:1">
+                <div style="font-family:Noto Serif SC;font-size:1rem;font-weight:900;color:var(--primary)">&yen;50</div>
+                <div style="font-size:.6rem;color:#999">平均客单价</div>
+              </div>
+              <div style="text-align:center;flex:1">
+                <div style="font-family:Noto Serif SC;font-size:1rem;font-weight:900;color:var(--primary)">60%</div>
+                <div style="font-size:.6rem;color:#999">私域增长</div>
+              </div>
+            </div>
+            <div class="t-hint">点击查看详情 &#8594;</div>
+          </div>
+        </div>
+        <div class="t-item">
+          <div class="t-dot peach"></div>
           <div class="t-card" onclick="openModal('running')">
             <div class="t-meta">
-              <span class="t-date">2023.09 — 至今</span>
-              <span class="t-badge" style="background:var(--pink);color:#fff">活动策划</span>
+              <span class="t-date">2023.09 - 至今</span>
+              <span class="t-badge peach">活动策划</span>
             </div>
-            <div class="t-title">丽湖阳光跑团 · 部长</div>
+            <div class="t-title">丽湖阳光跑团 &#183; 部长</div>
             <div class="t-org">活动策划部</div>
-            <div class="t-hint">点击查看详情 ↗</div>
+            <div class="t-hint">点击查看详情 &#8594;</div>
           </div>
         </div>
         <div class="t-item">
-          <div class="t-dot green"></div>
+          <div class="t-dot yellow"></div>
           <div class="t-card" onclick="openModal('admin')">
             <div class="t-meta">
-              <span class="t-date">2023.09 — 至今</span>
-              <span class="t-badge" style="background:var(--green)">行政</span>
+              <span class="t-date">2023.09 - 至今</span>
+              <span class="t-badge yellow">行政</span>
             </div>
-            <div class="t-title">学工办 · 前台助理</div>
+            <div class="t-title">学工办 &#183; 前台助理</div>
             <div class="t-org">管理学院学生工作办公室</div>
-            <div class="t-hint">点击查看详情 ↗</div>
+            <div class="t-hint">点击查看详情 &#8594;</div>
           </div>
         </div>
         <div class="t-item">
-          <div class="t-dot" style="background:var(--yellow)"></div>
+          <div class="t-dot mint"></div>
           <div class="t-card" onclick="openModal('president')">
             <div class="t-meta">
-              <span class="t-date">2023.09 — 至今</span>
-              <span class="t-badge" style="background:var(--yellow)">领导力</span>
+              <span class="t-date">2023.09 - 至今</span>
+              <span class="t-badge mint">领导力</span>
             </div>
             <div class="t-title">班长</div>
-            <div class="t-org">电子商务班 · 管理学院</div>
-            <div class="t-hint">点击查看详情 ↗</div>
+            <div class="t-org">电子商务班 &#183; 管理学院</div>
+            <div class="t-hint">点击查看详情 &#8594;</div>
           </div>
         </div>
       </div>
     </div>
-    <!-- Side quests -->
     <div>
-      <div style="font-size:.85rem;font-weight:900;margin-bottom:1rem;display:flex;align-items:center;gap:.5rem">
-        <span style="background:var(--pink);color:#fff;padding:.2rem .7rem;border:2px solid var(--black);border-radius:999px;font-size:.72rem">支线</span>
-        自驱探索
+      <div style="font-size:.8rem;font-weight:600;margin-bottom:.8rem;display:flex;align-items:center;gap:.5rem">
+        <span style="background:var(--primary);color:#fff;padding:.15rem .6rem;border-radius:var(--radius-pill);font-size:.68rem">支线</span>
+        自主探索
       </div>
       <div class="timeline-wrap">
         <div class="timeline-line"></div>
         <div class="t-item">
-          <div class="t-dot" style="background:var(--orange)"></div>
+          <div class="t-dot yellow"></div>
           <div class="t-card">
             <div class="t-meta">
-              <span class="t-date">2024 — 至今</span>
-              <span class="t-badge" style="background:var(--orange);color:#fff">研究</span>
+              <span class="t-date">2024 - 至今</span>
+              <span class="t-badge yellow">研究</span>
             </div>
-            <div class="t-title">🐾 海外宠物独立站研究</div>
-            <div class="t-org">跨境DTC市场 · 自主学习</div>
+            <div class="t-title">海外宠物独立站研究</div>
+            <div class="t-org">跨境DTC市场 &#183; 自主学习</div>
           </div>
         </div>
         <div class="t-item">
-          <div class="t-dot" style="background:var(--purple)"></div>
+          <div class="t-dot mint"></div>
           <div class="t-card">
             <div class="t-meta">
-              <span class="t-date">2025 — 至今</span>
-              <span class="t-badge" style="background:var(--purple);color:#fff">技术</span>
+              <span class="t-date">2025 - 至今</span>
+              <span class="t-badge mint">技术</span>
             </div>
-            <div class="t-title">💻 Vibe Coding 启动</div>
-            <div class="t-org">用AI构建个人网站 · 你现在看的这个</div>
+            <div class="t-title">Vibe Coding 启动</div>
+            <div class="t-org">用AI构建个人网站 &#183; 你现在看的这个</div>
           </div>
         </div>
         <div class="t-item">
-          <div class="t-dot" style="background:var(--blue)"></div>
+          <div class="t-dot peach"></div>
           <div class="t-card">
             <div class="t-meta">
-              <span class="t-date">2025 — 进行中</span>
-              <span class="t-badge" style="background:var(--blue);color:#fff">学习</span>
+              <span class="t-date">2025 - 进行中</span>
+              <span class="t-badge peach">学习</span>
             </div>
-            <div class="t-title">📊 Python 数据分析</div>
-            <div class="t-org">pandas · matplotlib · 电商数据</div>
+            <div class="t-title">Python 数据分析</div>
+            <div class="t-org">pandas &#183; matplotlib &#183; 电商数据</div>
           </div>
         </div>
         <div class="t-item">
-          <div class="t-dot" style="background:var(--green)"></div>
+          <div class="t-dot yellow"></div>
           <div class="t-card">
             <div class="t-meta">
               <span class="t-date">长期</span>
-              <span class="t-badge" style="background:var(--green)">爱好</span>
+              <span class="t-badge yellow">爱好</span>
             </div>
-            <div class="t-title">🏀 篮球</div>
-            <div class="t-org">团队协作 · 抗压训练 · 快乐</div>
+            <div class="t-title">篮球</div>
+            <div class="t-org">团队协作 &#183; 抗压训练 &#183; 快乐</div>
           </div>
         </div>
       </div>
     </div>
   </div>
 </section>
-
-<!-- SKILLS -->
 <section class="section skills-section" id="skills">
-  <div class="sec-label">⚡ 技能</div>
-  <div class="sec-title">我能<span class="hl hl-green">做什么</span></div>
+  <div class="sec-label">SKILLS</div>
+  <div class="sec-title">我能 <span class="hl">做什么</span></div>
   <div class="skills-bento">
-    <div class="sk-card reveal" style="background:var(--pink);border-color:var(--black)">
-      <div class="sk-icon">📊</div>
-      <div class="sk-title" style="color:#fff">数据分析</div>
-      <div class="sk-desc" style="color:rgba(255,255,255,.85)">熟练使用SPSS、AMOS。正在学习Python pandas，用数据驱动电商决策。</div>
+    <div class="sk-card reveal" style="background:var(--mint-bg)">
+      <div class="sk-icon">&#x1F4CA;</div>
+      <div class="sk-title" style="color:var(--mint-text)">数据分析</div>
+      <div class="sk-desc">熟练用 SPSS、AMOS。正在学 Python pandas，想用数据推电商决策。</div>
     </div>
-    <div class="sk-card reveal" style="background:var(--blue);border-color:var(--black)">
-      <div class="sk-icon">🎪</div>
-      <div class="sk-title" style="color:#fff">活动策划执行</div>
-      <div class="sk-desc" style="color:rgba(255,255,255,.85)">独立完成100+人活动全流程：策划、推广、现场调控、突发处理。</div>
+    <div class="sk-card reveal" style="background:var(--peach-bg)">
+      <div class="sk-icon">&#x1F3AE;</div>
+      <div class="sk-title" style="color:var(--peach-text)">活动策划执行</div>
+      <div class="sk-desc">独立完成过 100+ 人活动的全流程：策划、推广、现场调度、突发处理。</div>
     </div>
-    <div class="sk-card reveal" style="background:var(--green);border-color:var(--black)">
-      <div class="sk-icon">💬</div>
-      <div class="sk-title">沟通协调</div>
+    <div class="sk-card reveal" style="background:var(--yellow-bg)">
+      <div class="sk-icon">&#x1F4E2;</div>
+      <div class="sk-title" style="color:var(--yellow-text)">沟通协调</div>
       <div class="sk-desc">同时维护跑团社群、学院行政、班级事务三个场景，沟通零障碍。</div>
     </div>
-    <div class="sk-card reveal">
-      <div class="sk-icon">💼</div>
-      <div class="sk-title">办公与文稿</div>
-      <div class="sk-desc">熟练Excel/Word/PPT，深大公文通文件处理，30+次会议记录，错误率&lt;5%。</div>
+    <div class="sk-card reveal" style="background:var(--surface-muted)">
+      <div class="sk-icon">&#x1F4C8;</div>
+      <div class="sk-title">办公与文书</div>
+      <div class="sk-desc">Excel/Word/PPT 熟练，深大公文通文件处理，30+ 次会议记录，错误率低于 5%。</div>
     </div>
-    <div class="sk-card reveal" style="background:var(--yellow);border-color:var(--black)">
-      <div class="sk-icon">🌐</div>
-      <div class="sk-title">跨境电商研究</div>
-      <div class="sk-desc">持续追踪海外DTC独立站、Shopify生态、SimilarWeb数据、宠物品类市场趋势。</div>
+    <div class="sk-card reveal" style="background:var(--mint-bg)">
+      <div class="sk-icon">&#x1F30D;</div>
+      <div class="sk-title" style="color:var(--mint-text)">跨境电商研究</div>
+      <div class="sk-desc">持续追踪海外 DTC 独立站、Shopify 生态、SimilarWeb 数据、宠物品类市场趋势。</div>
     </div>
-    <div class="sk-card reveal" style="background:var(--purple);border-color:var(--black)">
-      <div class="sk-icon">💻</div>
-      <div class="sk-title" style="color:#fff">Vibe Coding</div>
-      <div class="sk-desc" style="color:rgba(255,255,255,.85)">用AI工具构建网站和工具。这个网站就是我用Claude Vibe出来的！</div>
+    <div class="sk-card reveal" style="background:var(--peach-bg)">
+      <div class="sk-icon">&#x1F58C;</div>
+      <div class="sk-title" style="color:var(--peach-text)">Vibe Coding</div>
+      <div class="sk-desc">用 AI 工具搭网站和工具。这个网站就是我用 Claude Vibe 出来的！</div>
     </div>
   </div>
 </section>
-
-<!-- CONTACT -->
 <section class="section contact-section" id="contact">
   <div class="contact-inner">
     <div class="contact-left reveal">
-      <div class="big">一起搞点<span>有意思</span>的？</div>
-      <p>我在找深圳外企营销运营类实习<br>每周 5-6 天 · 3个月以上 · 随时可约聊</p>
+      <div class="big">一起搞点 <span>有意思</span> 的？</div>
+      <p>我在找深圳外企营销运营类实习<br>每周 5-6 天 &#183; 3 个月以上 &#183; 随时可约聊</p>
     </div>
     <div class="contact-chips reveal">
-      <a href="mailto:1542116347@qq.com" class="cchip">✉ 1542116347@qq.com</a>
-      <a href="tel:13570307136" class="cchip">📞 135-7030-7136</a>
-      <span class="cchip">📍 广东 · 深圳</span>
+      <a href="mailto:1542116347@qq.com" class="cchip">&#9993; 1542116347@qq.com</a>
+      <a href="tel:13570307136" class="cchip">135-7030-7136</a>
+      <span class="cchip">广东 &#183; 深圳</span>
     </div>
   </div>
 </section>
-
-<footer>© 2025 陈世维 · Vibe Coded with Claude · 深圳大学电子商务</footer>
-
-<!-- MODAL -->
+<footer>&copy; 2025 陈世维 &#183; Vibe Coded with Claude &#183; 深圳大学电子商务</footer>
 <div class="overlay" id="overlay" onclick="bgClose(event)">
   <div class="modal">
     <div class="modal-head">
@@ -687,13 +655,13 @@ footer{background:var(--black);text-align:center;padding:1.5rem;font-size:.68rem
         <div class="modal-title-lg" id="m-title"></div>
         <div class="modal-org-sm" id="m-org"></div>
       </div>
-      <button class="modal-x" onclick="closeModal()">✕</button>
+      <button class="modal-x" onclick="closeModal()">&#10005;</button>
     </div>
     <div class="modal-body-inner" id="m-body"></div>
   </div>
 </div>
-
 <script>
+
 // Cursor
 const cur=document.getElementById('cur'),cur2=document.getElementById('cur2');
 let mx=0,my=0,rx=0,ry=0;
@@ -718,7 +686,18 @@ const DATA={
   edu:{tag:'教育背景',title:'深圳大学 · 电子商务专业',org:'管理学院 · 本科 · 2023-2027',date:'主修课程',courses:['电子商务概论','电子商务经济学','商务英语','物流与供应链管理','网络营销','SPSS应用','电子商务数据库']},
   running:{tag:'活动策划',title:'丽湖阳光跑团 · 活动策划部部长',org:'深圳大学 · 2023.09 — 至今',date:'主要职责',pts:['活动组织：策划并组织校际活动，通过线上线下多渠道推广，扩大影响力和参与度。','社群管理：每月组织近百人徒步活动，担任总负责人，与各组织负责人协商活动细则。','场景搭建：寻找落实活动场地，负责布置和设施搭建，创造良好举办环境。','物资管理：提前策划并筹备所需物资，负责整理、分发和回收。','人员分工：合理分配人员，加强团队沟通，提高整体执行力。','现场调控：负责现场调度，针对突发状况迅速判断并采取措施解决。']},
   admin:{tag:'行政管理',title:'学生工作办公室 · 前台助理',org:'管理学院 · 深圳大学 · 2023.09 — 至今',date:'主要职责',pts:['文稿管理：草拟和发布公文通文件，审核学院名义文稿，处理学工办邮箱事务。','事务处理：承担辅导员安排的文案整理任务，响应并解答学生咨询。','资料整理：负责会议会务与记录、考勤及学生档案的收集管理。整理会议记录30+次，学生档案15+次，错误率低于5%。']},
-  president:{tag:'班级领导',title:'班长',org:'电子商务班 · 管理学院 · 2023.09 — 至今',date:'主要职责',pts:['信息传达：担任学院、系、老师和同学之间的桥梁，及时传达各级信息。','活动统筹：统筹安排团建活动，如班级企业参访，成功组织7场学习专题会、政治理论学习会等。','材料提交：会后及时整理并提交学院所需材料。']}
+  president:{tag:'班级领导',title:'班长',org:'电子商务班 · 管理学院 · 2023.09 — 至今',date:'主要职责',pts:['信息传达：担任学院、系、老师和同学之间的桥梁，及时传达各级信息。','活动统筹：统筹安排团建活动，如班级企业参访，成功组织7场学习专题会、政治理论学习会等。','材料提交：会后及时整理并提交学院所需材料。']},
+  haimati: {
+    tag: '实习',
+    title: '海马体照相馆 · 营销运营实习',
+    org: '轻量级商业变现实践',
+    date: '核心数据',
+    pts: [
+      '跑通变现闭环，实现30%现场转化率',
+      '轻量级商业变现，50元平均客单价',
+      '私域增长运营，快闪拉新占整体社群新增60%'
+    ]
+  },
 };
 
 function openModal(key){
