@@ -58,6 +58,8 @@ main{flex:1;padding:36px 48px 56px;overflow:auto;max-width:100%}
 .report-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
 .report-tag{font-weight:800;font-size:13px;letter-spacing:1px;background:var(--ink);color:#fff;padding:2px 10px}
 .report-time{font-size:11px;color:var(--sub);font-weight:700;letter-spacing:.5px}
+.report-summary{font-size:12px;color:var(--ink);background:#f3eee4;border:1px dashed var(--line);padding:8px 10px;margin-bottom:12px;letter-spacing:.3px}
+.report-summary b{color:var(--accent)}
 .rb-sec{margin:6px 0;font-size:13px;line-height:1.5}
 .rb-lab{display:inline-block;font-weight:800;font-size:11px;color:var(--accent);margin-right:6px;letter-spacing:1px}
 .rb-txt{white-space:pre-wrap;color:var(--ink);margin-top:2px}
@@ -282,6 +284,7 @@ function normalize(){
   if(!state.filters) state.filters = {type:'all',dueBefore:'',status:'all',startFrom:''};
   if(!state.projectOrder) state.projectOrder = [];
   if(!state.ganttAnchor) state.ganttAnchor=todayStr();
+  if(!state.reportReminders) state.reportReminders = {daily:'', weekly:''};
   state.files.forEach(f=>{ if(f.url===undefined) f.url=''; });
   state.tasks.forEach(t=>{
     if(!Array.isArray(t.linkedFiles)) t.linkedFiles=[];
@@ -533,10 +536,11 @@ function renderOverview(){
   <div class="card">
     <div class="section-h">📋 报告生成</div>
     <div style="display:flex;gap:10px;flex-wrap:wrap">
-      <button class="btn ghost sm" data-gen="daily">生成日报</button>
-      <button class="btn ghost sm" data-gen="weekly">生成周报</button>
-      <button class="btn ghost sm" data-gen="todo">生成代办</button>
+      <button class="btn ghost sm" data-gen="daily">起草日报</button>
+      <button class="btn ghost sm" data-gen="weekly">起草周报</button>
+      <button class="btn ghost sm" data-gen="todo">起草代办</button>
     </div>
+    <div class="hint">⏰ 定时提醒：周一~周四 17:50 自动起草日报，周五 17:30 自动起草周报（应用开着时到点弹窗）。</div>
     ${reportListHTML()}
   </div>`;
   setMain(html);
@@ -1314,26 +1318,46 @@ function reportListHTML(){
   confirmed.sort((a,b)=> (b.confirmedAt||'').localeCompare(a.confirmedAt||''));
   return `<div class="report-list">${confirmed.map(reportBlock).join('')}</div>`;
 }
+function isToday(d){ return !!d && String(d).startsWith(todayStr()); }
 function buildReport(type){
-  const tasks = state.tasks;
-  const done = tasks.filter(t=>t.status==='已交付');
-  const doing = tasks.filter(t=>t.status==='正在进行');
-  const todo = tasks.filter(t=>t.status==='未完成');
+  let done=[], doing=[], todo=[];
+  if(type==='daily'){
+    done  = state.tasks.filter(t=> t.status==='已交付' && (isToday(t.actual)||isToday(t.updatedAt)));
+    doing = state.tasks.filter(t=> t.status==='正在进行' && isToday(t.updatedAt));
+    todo  = state.tasks.filter(t=> t.status==='未完成');
+  } else if(type==='weekly'){
+    done  = state.tasks.filter(t=> t.status==='已交付' && (inWeek(t.actual)||inWeek(t.updatedAt)||inWeek(t.createdAt)));
+    doing = state.tasks.filter(t=> t.status==='正在进行' && (inWeek(t.updatedAt)||inWeek(t.createdAt)));
+    todo  = state.tasks.filter(t=> t.status==='未完成');
+  } else { // 代办：未完成任务的预期交付
+    todo = state.tasks.filter(t=> t.status==='未完成');
+  }
   const bullets = arr => arr.length? arr.map(t=>`• ${t.name}（${t.project}）`).join('\n') : '• （无）';
-  if(type==='daily') return {
-    done: bullets(done), doing: bullets(doing), todo: bullets(todo)
-  };
-  if(type==='weekly') return {
-    done: bullets(done), doing: bullets(doing), todo: bullets(todo)
-  };
-  // todo：未完成任务的预期交付
-  const lines = todo.length? todo.map(t=>`• ${fmt(t.due)} 前交付：${t.name}（${t.project}）`).join('\n') : '• （无待交付）';
-  return { done:'', doing:'', todo: lines };
+  if(type==='todo'){
+    const lines = todo.length? todo.map(t=>`• ${fmt(t.due)} 前交付：${t.name}（${t.project}）`).join('\n') : '• （无待交付）';
+    return {done:'', doing:'', todo: lines};
+  }
+  return {done: bullets(done), doing: bullets(doing), todo: bullets(todo)};
+}
+function reportSummary(type){
+  if(type==='todo') return '';
+  if(type==='daily'){
+    const dn = state.tasks.filter(t=> t.status==='已交付' && (isToday(t.actual)||isToday(t.updatedAt))).length;
+    const dg = state.tasks.filter(t=> t.status==='正在进行' && isToday(t.updatedAt)).length;
+    const tb = state.tasks.filter(t=> t.status==='未完成').length;
+    return `今日已完成 <b>${dn}</b> · 进行中 <b>${dg}</b> · 待办 <b>${tb}</b>`;
+  }
+  const wr = weekRange();
+  const dn = state.tasks.filter(t=> t.status==='已交付' && (inWeek(t.actual)||inWeek(t.updatedAt)||inWeek(t.createdAt))).length;
+  const dg = state.tasks.filter(t=> t.status==='正在进行' && (inWeek(t.updatedAt)||inWeek(t.createdAt))).length;
+  const tb = state.tasks.filter(t=> t.status==='未完成').length;
+  return `本周（${wr.start.slice(5)}~${wr.end.slice(5)}）已交付 <b>${dn}</b> · 进行中 <b>${dg}</b> · 未完成 <b>${tb}</b>`;
 }
 function openReport(type){
   const c = buildReport(type);
-  const titleMap = {daily:'生成日报',weekly:'生成周报',todo:'生成代办'};
-  const html = `<h3>${titleMap[type]}（可编辑，确认后展示在概况）</h3>
+  const titleMap = {daily:'起草日报',weekly:'起草周报',todo:'起草代办'};
+  const html = `<h3>${titleMap[type]}（自动预填，可编辑，确认后展示在概况）</h3>
+    <div class="report-summary">${reportSummary(type)}</div>
     <div class="field"><label>已完成</label><textarea class="edit" id="r_done" rows="4">${esc(c.done)}</textarea></div>
     <div class="field"><label>正在进行</label><textarea class="edit" id="r_doing" rows="4">${esc(c.doing)}</textarea></div>
     <div class="field"><label>待发展</label><textarea class="edit" id="r_todo" rows="4">${esc(c.todo)}</textarea></div>
@@ -1342,13 +1366,47 @@ function openReport(type){
   $('#rc').addEventListener('click',closeModal);
   $('#rk').addEventListener('click',()=>{
     const content = {done:$('#r_done').value, doing:$('#r_doing').value, todo:$('#r_todo').value};
-    const key = type==='todo'? 'todo' : (type==='weekly'?'weekly': new Date().toISOString().slice(0,10));
     const exist = state.reports.find(r=>r.type===type);
     if(exist){ Object.assign(exist,{content,status:'confirmed',confirmedAt:nowISO()}); }
     else state.reports.push({id:uid(),type,content,status:'confirmed',confirmedAt:nowISO()});
     addLog('report', '', `生成并确认《${titleMap[type]}》`);
     save(); closeModal(); go('overview');
   });
+}
+
+/* ============ 4.6 自动化报告：定时提醒 ============ */
+function checkReportReminder(){
+  try{
+    if(!state.reportReminders) state.reportReminders = {daily:'', weekly:''};
+    const now = new Date();
+    const day = now.getDay(); // 0 日 1 一 2 二 3 三 4 四 5 五 6 六
+    if(day===0 || day===6) return;          // 周末不提醒
+    const today = todayStr();
+    const h = now.getHours(), m = now.getMinutes();
+    let type = null;
+    if(day>=1 && day<=4){ if(h>17 || (h===17 && m>=50)) type='daily'; }   // 周一~周四 17:50
+    else if(day===5){ if(h>17 || (h===17 && m>=30)) type='weekly'; }      // 周五 17:30
+    if(!type) return;
+    if(state.reportReminders[type]===today) return;                       // 当天已提醒过
+    if($('#modalBg').classList.contains('show')) return;                  // 有其他弹窗时推迟，不重复标记
+    state.reportReminders[type] = today; save();
+    showReportReminder(type);
+  }catch(e){}
+}
+function showReportReminder(type){
+  if('Notification' in window && Notification.permission==='default'){ try{ Notification.requestPermission(); }catch(e){} }
+  const label = type==='weekly' ? '周报' : '日报';
+  let buttons = `<button class="btn ok sm" id="rm_go">生成${label}</button>`;
+  if(type==='weekly') buttons += ` <button class="btn ghost sm" id="rm_daily">也生成今日日报</button>`;
+  buttons += ` <button class="btn ghost sm" id="rm_later">稍后</button>`;
+  const html = `<h3>⏰ 到点了：起草${label}</h3>
+    <p class="hint">按你的设定，现在该起草${label}了。系统已按今日 / 本周进度自动预填，确认即可生成并展示在概况。</p>
+    <div style="text-align:right;margin-top:10px">${buttons}</div>`;
+  openModal(html);
+  $('#rm_go').addEventListener('click', ()=>{ closeModal(); openReport(type); });
+  $('#rm_later').addEventListener('click', closeModal);
+  const d = $('#rm_daily'); if(d) d.addEventListener('click', ()=>{ closeModal(); openReport('daily'); });
+  if('Notification' in window && Notification.permission==='granted'){ try{ new Notification('Work Buddy 提醒', {body:`该生成${label}啦`}); }catch(e){} }
 }
 
 /* ============ Modal ============ */
@@ -1365,6 +1423,9 @@ $('#navRoadmap').addEventListener('click',()=>{ $('#projectList').classList.togg
 /* ============ 启动 ============ */
 load();
 go('overview');
+checkReportReminder();
+if('Notification' in window && Notification.permission==='default'){ try{ Notification.requestPermission(); }catch(e){} }
+setInterval(checkReportReminder, 30000);
 </script>
 </body>
 </html>
